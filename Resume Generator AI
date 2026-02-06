@@ -1,0 +1,66 @@
+# Install PDF library
+!pip install fpdf
+
+from fpdf import FPDF
+from google.colab import files
+
+# ---------- USER INPUT ----------
+name = input("Enter your Name: ")
+role = input("Enter Job Role: ")
+experience = input("Enter Experience / Summary: ")
+softskills = input("Enter Soft Skills: ")
+skills = input("Enter Technical Skills: ")
+languages = input("Enter Known Languages: ")
+education = input("Enter Education Details: ")
+projects = input("Enter Projects: ")
+certificates = input("Enter Certificates: ")
+awards = input("Enter Awards: ")
+activities = input("Enter Activities: ")
+github = input("Enter GitHub Link: ")
+linkedin = input("Enter LinkedIn Link: ")
+
+# ---------- PDF SETUP ----------
+pdf = FPDF()
+pdf.set_left_margin(15)
+pdf.set_right_margin(15)
+pdf.add_page()
+
+# ---------- FUNCTIONS ----------
+def section(title, text):
+    # Heading
+    pdf.set_font("Arial", "B", 13)
+    pdf.cell(0, 10, title, ln=True)
+
+    # Content
+    pdf.set_font("Arial", size=11)
+    pdf.multi_cell(0, 8, text)
+
+    # Line AFTER content
+    pdf.set_line_width(0.6)
+    pdf.line(15, pdf.get_y(), 195, pdf.get_y())
+    pdf.ln(5)
+
+# ---------- HEADER ----------
+pdf.set_font("Arial", "B", 18)
+pdf.cell(0, 10, name, ln=True)
+
+pdf.set_font("Arial", size=12)
+pdf.cell(0, 10, role, ln=True)
+pdf.ln(6)
+
+# ---------- SECTIONS ----------
+section("PROFESSIONAL SUMMARY", experience)
+section("SOFT SKILLS", softskills)
+section("TECHNICAL SKILLS", skills)
+section("KNOWN LANGUAGES", languages)
+section("EDUCATION", education)
+section("PROJECTS", projects)
+section("CERTIFICATES", certificates)
+section("AWARDS", awards)
+section("ACTIVITIES", activities)
+section("GITHUB", github)
+section("LINKEDIN", linkedin)
+
+# ---------- SAVE & DOWNLOAD ----------
+pdf.output("resume.pdf")
+files.download("resume.pdf")
